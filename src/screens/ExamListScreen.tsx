@@ -55,71 +55,73 @@ export default function ExamListScreen({ navigation }: Props) {
   );
 
   return (
-    <LinearGradient
-      colors={['#ff9a9e', '#fecfef', '#fecfef']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.container}
-    >
-      <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
-        <Text style={styles.headerTitle}>Available Exams</Text>
-        <Text style={styles.headerSubtitle}>
-          Choose an exam to test your knowledge
-        </Text>
-      </View>
-      
-      <FlatList
-        data={sampleExams}
-        renderItem={renderExamItem}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.listContainer}
-        showsVerticalScrollIndicator={false}
-      />
+          <Text style={styles.headerTitle}>Available Exams</Text>
+          <Text style={styles.headerSubtitle}>
+            Choose an exam to test your knowledge
+          </Text>
+        </View>
+        
+        <FlatList
+          data={sampleExams}
+          renderItem={renderExamItem}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.listContainer}
+          showsVerticalScrollIndicator={true}
+          style={styles.flatList}
+        />
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f7',
+  },
+  safeArea: {
+    flex: 1,
   },
   header: {
     padding: 20,
-    paddingBottom: 10,
+    paddingBottom: 20,
+  },
+  flatList: {
+    flex: 1,
   },
   headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#ffffff',
+    fontSize: 34,
+    fontWeight: '700',
+    color: '#1d1d1f',
     marginBottom: 8,
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 4,
+    letterSpacing: -0.5,
   },
   headerSubtitle: {
-    fontSize: 18,
-    color: '#f0f4ff',
-    fontWeight: '500',
+    fontSize: 17,
+    color: '#86868b',
+    fontWeight: '400',
   },
   listContainer: {
     padding: 20,
     paddingTop: 10,
+    paddingBottom: 40,
   },
   examCard: {
-    backgroundColor: 'rgba(255,255,255,0.95)',
-    borderRadius: 25,
-    padding: 25,
-    marginBottom: 20,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 16,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 8,
+      height: 2,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 12,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   examHeader: {
     flexDirection: 'row',
@@ -128,25 +130,18 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   examTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#1e293b',
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#1d1d1f',
     flex: 1,
     marginRight: 12,
+    letterSpacing: -0.3,
   },
   categoryBadge: {
-    backgroundColor: '#ff6b6b',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 25,
-    shadowColor: '#ff6b6b',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    backgroundColor: '#007aff',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
   },
   categoryText: {
     color: '#ffffff',
@@ -154,8 +149,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   examDescription: {
-    fontSize: 16,
-    color: '#64748b',
+    fontSize: 17,
+    color: '#86868b',
     lineHeight: 24,
     marginBottom: 16,
   },
@@ -178,23 +173,15 @@ const styles = StyleSheet.create({
     color: '#64748b',
   },
   startButton: {
-    backgroundColor: '#4ecdc4',
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 25,
+    backgroundColor: '#007aff',
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 12,
     alignItems: 'center',
-    shadowColor: '#4ecdc4',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
   },
   startButtonText: {
     color: '#ffffff',
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '600',
   },
 });

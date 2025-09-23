@@ -53,6 +53,8 @@ export interface UserPreferences {
 }
 
 export type RootStackParamList = {
+  Login: undefined;
+  Menu: undefined;
   Home: undefined;
   Exam: { examId: string };
   Results: { result: ExamResult };

@@ -19,16 +19,15 @@ interface Props {
 
 export default function HomeScreen({ navigation }: Props) {
   return (
-    <LinearGradient
-      colors={['#667eea', '#764ba2', '#f093fb']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.container}
-    >
-      <SafeAreaView style={styles.container}>
-        <ScrollView contentContainerStyle={styles.content}>
+    <View style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView 
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          style={styles.scrollView}
+        >
         <View style={styles.header}>
-          <Text style={styles.title}>Welcome to Exam App</Text>
+          <Text style={styles.title}>Exam App</Text>
           <Text style={styles.subtitle}>
             Test your knowledge with our interactive exams
           </Text>
@@ -86,144 +85,147 @@ export default function HomeScreen({ navigation }: Props) {
         </View>
         </ScrollView>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f7',
+  },
+  safeArea: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
   },
   content: {
     padding: 20,
+    paddingBottom: 40,
   },
   header: {
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: 60,
+    marginTop: 40,
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    marginBottom: 10,
+    fontSize: 48,
+    fontWeight: '700',
+    color: '#1d1d1f',
+    marginBottom: 16,
     textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 4,
+    letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 18,
-    color: '#f0f4ff',
+    fontSize: 21,
+    color: '#86868b',
     textAlign: 'center',
-    lineHeight: 26,
-    fontWeight: '500',
+    lineHeight: 28,
+    fontWeight: '400',
+    maxWidth: 300,
   },
   buttonContainer: {
-    marginBottom: 40,
+    marginBottom: 60,
   },
   button: {
-    paddingVertical: 18,
-    paddingHorizontal: 32,
-    borderRadius: 25,
-    marginBottom: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+    marginBottom: 12,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 6,
+      height: 2,
     },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 12,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   primaryButton: {
-    backgroundColor: '#ff6b6b',
-    shadowColor: '#ff6b6b',
+    backgroundColor: '#007aff',
   },
   secondaryButton: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    borderWidth: 2,
-    borderColor: '#ffffff',
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: '#d2d2d7',
   },
   buttonText: {
     color: '#ffffff',
-    fontSize: 20,
-    fontWeight: '700',
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    fontSize: 17,
+    fontWeight: '600',
   },
   secondaryButtonText: {
-    color: '#ffffff',
-    fontSize: 20,
-    fontWeight: '700',
+    color: '#007aff',
+    fontSize: 17,
+    fontWeight: '600',
   },
   statsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: 'rgba(255,255,255,0.95)',
-    borderRadius: 25,
-    padding: 25,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 24,
     marginBottom: 40,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 8,
+      height: 2,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 16,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   statItem: {
     alignItems: 'center',
   },
   statNumber: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    background: 'linear-gradient(45deg, #ff6b6b, #4ecdc4)',
-    color: '#ff6b6b',
-    marginBottom: 6,
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#1d1d1f',
+    marginBottom: 4,
   },
   statLabel: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 13,
+    color: '#86868b',
     textAlign: 'center',
-    fontWeight: '600',
+    fontWeight: '400',
   },
   featuresContainer: {
-    backgroundColor: 'rgba(255,255,255,0.95)',
-    borderRadius: 25,
-    padding: 25,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 24,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 8,
+      height: 2,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 16,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   featuresTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    background: 'linear-gradient(45deg, #667eea, #764ba2)',
-    color: '#667eea',
-    marginBottom: 20,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#1d1d1f',
+    marginBottom: 24,
     textAlign: 'center',
+    letterSpacing: -0.5,
   },
   featureItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
-    paddingVertical: 8,
+    marginBottom: 20,
+    paddingVertical: 4,
   },
   featureIcon: {
-    fontSize: 24,
+    fontSize: 20,
     marginRight: 16,
   },
   featureText: {
-    fontSize: 18,
-    color: '#333',
-    fontWeight: '600',
+    fontSize: 17,
+    color: '#1d1d1f',
+    fontWeight: '400',
   },
 });
