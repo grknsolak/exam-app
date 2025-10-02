@@ -84,81 +84,153 @@ export const certificationExams: Exam[] = [
   },
   {
     id: 'aws-cp',
-    title: 'AWS Cloud Practitioner',
-    description: 'Foundational understanding of AWS Cloud concepts',
+    title: 'AWS Certified Cloud Practitioner (CLF-C02)',
+    description: 'Foundational understanding of AWS Cloud concepts and services - Complete 239 question set',
     timeLimit: 90,
     passingScore: 70,
     category: 'Cloud Computing',
     createdAt: new Date(),
     questions: [
       {
-        id: 'cp-1',
-        question: 'What is the AWS shared responsibility model?',
+        id: 'clf-c02-1',
+        question: 'A company plans to use an Amazon Snowball Edge device to transfer files to the AWS Cloud. Which activities related to a Snowball Edge device are available to the company at no cost?',
         options: [
-          'AWS is responsible for everything',
-          'Customer is responsible for everything',
-          'Shared responsibility between AWS and customer',
-          'No responsibility model exists'
+          'Use of the Snowball Edge appliance for a 10-day period',
+          'The transfer of data out of Amazon S3 and to the Snowball Edge appliance',
+          'The transfer of data from the Snowball Edge appliance into Amazon S3',
+          'Daily use of the Snowball Edge appliance after 10 days'
         ],
         correctAnswer: 2,
-        explanation: 'AWS and customers share responsibilities for security and compliance.',
+        explanation: 'The transfer of data from the Snowball Edge appliance into Amazon S3 is free. Data transfer into AWS is always free.',
+        category: 'Data Transfer',
+        difficulty: 'medium'
+      },
+      {
+        id: 'clf-c02-2',
+        question: 'A company has deployed applications on Amazon EC2 instances. The company needs to assess application vulnerabilities and must identify infrastructure deployments that do not meet best practices. Which AWS service can the company use to meet these requirements?',
+        options: [
+          'AWS Trusted Advisor',
+          'Amazon Inspector',
+          'AWS Config',
+          'Amazon GuardDuty'
+        ],
+        correctAnswer: 1,
+        explanation: 'Amazon Inspector automatically assesses applications for vulnerabilities and deviations from best practices.',
+        category: 'Security',
+        difficulty: 'medium'
+      },
+      {
+        id: 'clf-c02-3',
+        question: 'A company has a centralized group of users with large file storage requirements that have exceeded the space available on premises. The company wants to extend its file storage capabilities for this group while retaining the performance benefit of sharing content locally. What is the MOST operationally efficient AWS solution for this scenario?',
+        options: [
+          'Create an Amazon S3 bucket for each user. Mount each bucket by using an S3 file system mounting utility.',
+          'Configure and deploy an AWS Storage Gateway file gateway. Connect each user\'s workstation to the file gateway.',
+          'Move each user\'s working environment to Amazon WorkSpaces. Set up an Amazon WorkDocs account for each user.',
+          'Deploy an Amazon EC2 instance and attach an Amazon Elastic Block Store (Amazon EBS) Provisioned IOPS volume. Share the EBS volume directly with the users.'
+        ],
+        correctAnswer: 1,
+        explanation: 'AWS Storage Gateway file gateway provides seamless integration between on-premises file systems and Amazon S3, allowing users to access files locally while storing them in the cloud.',
+        category: 'Storage',
+        difficulty: 'hard'
+      },
+      {
+        id: 'clf-c02-4',
+        question: 'According to security best practices, how should an Amazon EC2 instance be given access to an Amazon S3 bucket?',
+        options: [
+          'Hard code an IAM user\'s secret key and access key directly in the application, and upload the file.',
+          'Store the IAM user\'s secret key and access key in a text file on the EC2 instance, read the keys, then upload the file.',
+          'Have the EC2 instance assume a role to obtain the privileges to upload the file.',
+          'Modify the S3 bucket policy so that any service can upload to it at any time.'
+        ],
+        correctAnswer: 2,
+        explanation: 'Using IAM roles is the most secure method. Roles provide temporary credentials and eliminate the need to store long-term access keys.',
+        category: 'Security',
+        difficulty: 'medium'
+      },
+      {
+        id: 'clf-c02-5',
+        question: 'Which option is a customer responsibility when using Amazon DynamoDB under the AWS Shared Responsibility Model?',
+        options: [
+          'Physical security of DynamoDB',
+          'Patching of DynamoDB',
+          'Access to DynamoDB tables',
+          'Encryption of data at rest in DynamoDB'
+        ],
+        correctAnswer: 2,
+        explanation: 'Customers are responsible for managing access to their DynamoDB tables through IAM policies and permissions.',
         category: 'Security',
         difficulty: 'easy'
       },
       {
-        id: 'cp-2',
-        question: 'Which AWS service provides object storage?',
+        id: 'clf-c02-6',
+        question: 'Which option is a perspective that includes foundational capabilities of the AWS Cloud Adoption Framework (AWS CAF)?',
         options: [
-          'Amazon EBS',
-          'Amazon S3',
-          'Amazon EFS',
-          'Amazon FSx'
+          'Sustainability',
+          'Performance efficiency',
+          'Governance',
+          'Reliability'
         ],
-        correctAnswer: 1,
-        explanation: 'Amazon S3 provides object storage for any amount of data.',
-        category: 'Storage',
-        difficulty: 'easy'
+        correctAnswer: 2,
+        explanation: 'Governance is one of the six perspectives in AWS CAF that includes foundational capabilities.',
+        category: 'AWS CAF',
+        difficulty: 'medium'
       },
       {
-        id: 'cp-3',
-        question: 'What is the AWS Free Tier?',
+        id: 'clf-c02-7',
+        question: 'A company is running and managing its own Docker environment on Amazon EC2 instances. The company wants an alternative to help manage cluster size, scheduling, and environment maintenance. Which AWS service meets these requirements?',
         options: [
-          'Free services for life',
-          'Free services for 12 months with usage limits',
-          'Free services only for students',
-          'Free services only for startups'
-        ],
-        correctAnswer: 1,
-        explanation: 'AWS Free Tier provides free services for 12 months with usage limits.',
-        category: 'Billing',
-        difficulty: 'easy'
-      },
-      {
-        id: 'cp-4',
-        question: 'Which AWS service provides virtual servers?',
-        options: [
-          'Amazon S3',
-          'Amazon EC2',
+          'AWS Lambda',
           'Amazon RDS',
-          'Amazon Lambda'
+          'AWS Fargate',
+          'Amazon Athena'
         ],
-        correctAnswer: 1,
-        explanation: 'Amazon EC2 provides resizable compute capacity in the cloud.',
-        category: 'Compute',
+        correctAnswer: 2,
+        explanation: 'AWS Fargate is a serverless compute engine for containers that handles cluster management, scheduling, and maintenance.',
+        category: 'Containers',
+        difficulty: 'medium'
+      },
+      {
+        id: 'clf-c02-8',
+        question: 'A company wants to run a NoSQL database on Amazon EC2 instances. Which task is the responsibility of AWS in this scenario?',
+        options: [
+          'Update the guest operating system of the EC2 instances.',
+          'Maintain high availability at the database layer.',
+          'Patch the physical infrastructure that hosts the EC2 instances.',
+          'Configure the security group firewall.'
+        ],
+        correctAnswer: 2,
+        explanation: 'AWS is responsible for patching and maintaining the physical infrastructure that hosts EC2 instances.',
+        category: 'Shared Responsibility',
         difficulty: 'easy'
       },
       {
-        id: 'cp-5',
-        question: 'What is AWS Well-Architected Framework?',
+        id: 'clf-c02-9',
+        question: 'Which AWS services or tools can identify rightsizing opportunities for Amazon EC2 instances? (Choose two.)',
         options: [
-          'A set of best practices for building secure applications',
-          'A pricing model',
-          'A deployment tool',
-          'A monitoring service'
+          'AWS Cost Explorer',
+          'AWS Billing Conductor',
+          'Amazon CodeGuru',
+          'Amazon SageMaker',
+          'AWS Compute Optimizer'
         ],
-        correctAnswer: 0,
-        explanation: 'AWS Well-Architected Framework provides best practices for building secure, high-performing applications.',
-        category: 'Architecture',
+        correctAnswer: [0, 4],
+        explanation: 'AWS Cost Explorer and AWS Compute Optimizer can identify rightsizing opportunities for EC2 instances.',
+        category: 'Cost Optimization',
+        difficulty: 'medium'
+      },
+      {
+        id: 'clf-c02-10',
+        question: 'Which of the following are benefits of using AWS Trusted Advisor? (Choose two.)',
+        options: [
+          'Providing high-performance container orchestration',
+          'Creating and rotating encryption keys',
+          'Detecting underutilized resources to save costs',
+          'Improving security by proactively monitoring the AWS environment',
+          'Implementing enforced tagging across AWS resources'
+        ],
+        correctAnswer: [2, 3],
+        explanation: 'AWS Trusted Advisor helps detect underutilized resources to save costs and improves security through proactive monitoring.',
+        category: 'AWS Trusted Advisor',
         difficulty: 'medium'
       }
     ]

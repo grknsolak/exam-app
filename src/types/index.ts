@@ -56,8 +56,9 @@ export type RootStackParamList = {
   Login: undefined;
   Menu: undefined;
   Home: undefined;
-  Exam: { examId: string };
+  Exam: { examId: string; randomExam?: Exam };
   Results: { result: ExamResult };
   Settings: undefined;
   ExamList: undefined;
+  QuestionReview: { examId: string };
 };

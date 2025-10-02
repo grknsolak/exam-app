@@ -48,8 +48,20 @@ export default function ExamListScreen({ navigation }: Props) {
         </View>
       </View>
       
-      <View style={styles.startButton}>
-        <Text style={styles.startButtonText}>Start Exam</Text>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[styles.button, styles.reviewButton]}
+          onPress={() => navigation.navigate('QuestionReview', { examId: item.id })}
+        >
+          <Text style={styles.reviewButtonText}>📚 Review Questions</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity
+          style={[styles.button, styles.startButton]}
+          onPress={() => navigation.navigate('Exam', { examId: item.id })}
+        >
+          <Text style={styles.startButtonText}>▶️ Start Exam</Text>
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
@@ -71,6 +83,8 @@ export default function ExamListScreen({ navigation }: Props) {
           contentContainerStyle={styles.listContainer}
           showsVerticalScrollIndicator={true}
           style={styles.flatList}
+          bounces={true}
+          alwaysBounceVertical={true}
         />
       </SafeAreaView>
     </View>
@@ -172,16 +186,33 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
   },
-  startButton: {
-    backgroundColor: '#007aff',
+  buttonContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  button: {
+    flex: 1,
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     borderRadius: 12,
     alignItems: 'center',
   },
+  reviewButton: {
+    backgroundColor: '#f8fafc',
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  reviewButtonText: {
+    color: '#64748b',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  startButton: {
+    backgroundColor: '#007aff',
+  },
   startButtonText: {
     color: '#ffffff',
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '600',
   },
 });

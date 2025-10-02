@@ -11,6 +11,7 @@ import ExamScreen from './src/screens/ExamScreen';
 import ResultsScreen from './src/screens/ResultsScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import ExamListScreen from './src/screens/ExamListScreen';
+import QuestionReviewScreen from './src/screens/QuestionReviewScreen';
 import { RootStackParamList } from './src/types';
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -67,6 +68,11 @@ export default function App() {
             name="Settings" 
             component={SettingsScreen} 
             options={{ title: 'Settings' }}
+          />
+          <Stack.Screen 
+            name="QuestionReview" 
+            component={QuestionReviewScreen} 
+            options={{ title: 'Question Review' }}
           />
         </Stack.Navigator>
         <StatusBar style="light" />

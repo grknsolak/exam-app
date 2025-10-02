@@ -22,8 +22,8 @@ interface Props {
 }
 
 export default function ExamScreen({ navigation, route }: Props) {
-  const { examId } = route.params;
-  const exam = sampleExams.find(e => e.id === examId);
+  const { examId, randomExam } = route.params;
+  const exam = randomExam || sampleExams.find(e => e.id === examId);
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -59,16 +59,41 @@ export default function ExamScreen({ navigation, route }: Props) {
   };
 
   const handleAnswerSelect = (optionIndex: number) => {
-    setSelectedAnswer(optionIndex);
+    // Check if this is a "Choose two" question
+    if (Array.isArray(currentQuestion.correctAnswer)) {
+      // For "Choose two" questions, toggle selection
+      const currentSelections = selectedAnswer as number[] || [];
+      if (currentSelections.includes(optionIndex)) {
+        setSelectedAnswer(currentSelections.filter(i => i !== optionIndex));
+      } else if (currentSelections.length < 2) {
+        setSelectedAnswer([...currentSelections, optionIndex]);
+      }
+    } else {
+      // For single answer questions
+      setSelectedAnswer(optionIndex);
+    }
   };
 
   const handleNextQuestion = () => {
     if (selectedAnswer !== null && exam) {
       const currentQuestion = exam.questions[currentQuestionIndex];
+      
+      // Check if this is a "Choose two" question
+      let isCorrect = false;
+      if (Array.isArray(currentQuestion.correctAnswer)) {
+        // For "Choose two" questions, check if all correct answers are selected
+        const selectedArray = selectedAnswer as number[];
+        isCorrect = selectedArray.length === currentQuestion.correctAnswer.length &&
+                   currentQuestion.correctAnswer.every(correct => selectedArray.includes(correct));
+      } else {
+        // For single answer questions
+        isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      }
+      
       const newAnswer: Answer = {
         questionId: currentQuestion.id,
         selectedOption: selectedAnswer,
-        isCorrect: selectedAnswer === currentQuestion.correctAnswer,
+        isCorrect: isCorrect,
         timeSpent: 0, // You can implement individual question timing
       };
 
@@ -86,13 +111,28 @@ export default function ExamScreen({ navigation, route }: Props) {
   const handleSubmitExam = () => {
     if (!exam) return;
 
-    const finalAnswers = selectedAnswer !== null ? 
-      [...answers, {
-        questionId: exam.questions[currentQuestionIndex].id,
+    let finalAnswers = answers;
+    if (selectedAnswer !== null) {
+      const currentQuestion = exam.questions[currentQuestionIndex];
+      let isCorrect = false;
+      
+      if (Array.isArray(currentQuestion.correctAnswer)) {
+        // For "Choose two" questions
+        const selectedArray = selectedAnswer as number[];
+        isCorrect = selectedArray.length === currentQuestion.correctAnswer.length &&
+                   currentQuestion.correctAnswer.every(correct => selectedArray.includes(correct));
+      } else {
+        // For single answer questions
+        isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      }
+      
+      finalAnswers = [...answers, {
+        questionId: currentQuestion.id,
         selectedOption: selectedAnswer,
-        isCorrect: selectedAnswer === exam.questions[currentQuestionIndex].correctAnswer,
+        isCorrect: isCorrect,
         timeSpent: 0,
-      }] : answers;
+      }];
+    }
 
     const correctAnswers = finalAnswers.filter(answer => answer.isCorrect).length;
     const score = Math.round((correctAnswers / exam.questions.length) * 100);
@@ -141,44 +181,92 @@ export default function ExamScreen({ navigation, route }: Props) {
         </View>
       </View>
 
-      <ScrollView style={styles.content}>
+      <ScrollView 
+        style={styles.content}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={true}
+        bounces={true}
+        nestedScrollEnabled={true}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.questionContainer}>
           <Text style={styles.questionText}>{currentQuestion.question}</Text>
+          {Array.isArray(currentQuestion.correctAnswer) && (
+            <Text style={styles.chooseTwoText}>
+              Select 2 options: {(selectedAnswer as number[] || []).length}/2
+            </Text>
+          )}
         </View>
 
         <View style={styles.optionsContainer}>
-          {currentQuestion.options.map((option, index) => (
-            <TouchableOpacity
-              key={index}
-              style={[
-                styles.optionButton,
-                selectedAnswer === index && styles.selectedOption,
-              ]}
-              onPress={() => handleAnswerSelect(index)}
-            >
-              <Text style={[
-                styles.optionText,
-                selectedAnswer === index && styles.selectedOptionText,
-              ]}>
-                {String.fromCharCode(65 + index)}. {option}
-              </Text>
-            </TouchableOpacity>
-          ))}
+          {currentQuestion.options.map((option, index) => {
+            const isSelected = Array.isArray(currentQuestion.correctAnswer) 
+              ? (selectedAnswer as number[] || []).includes(index)
+              : selectedAnswer === index;
+              
+            return (
+              <TouchableOpacity
+                key={index}
+                style={[
+                  styles.optionButton,
+                  isSelected && styles.selectedOption,
+                ]}
+                onPress={() => handleAnswerSelect(index)}
+              >
+                <Text style={[
+                  styles.optionText,
+                  isSelected && styles.selectedOptionText,
+                ]}>
+                  {String.fromCharCode(65 + index)}. {option}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </ScrollView>
 
       <View style={styles.footer}>
+        <View style={styles.buttonRow}>
+          {currentQuestionIndex > 0 && (
+            <TouchableOpacity
+              style={styles.previousButton}
+              onPress={() => {
+                setCurrentQuestionIndex(currentQuestionIndex - 1);
+                setSelectedAnswer(null);
+              }}
+            >
+              <Text style={styles.previousButtonText}>Previous</Text>
+            </TouchableOpacity>
+          )}
+          
+          <TouchableOpacity
+            style={[
+              styles.nextButton,
+              selectedAnswer === null && styles.disabledButton,
+            ]}
+            onPress={handleNextQuestion}
+            disabled={selectedAnswer === null}
+          >
+            <Text style={styles.nextButtonText}>
+              {currentQuestionIndex === exam.questions.length - 1 ? 'Testi Bitir' : 'Next'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        
         <TouchableOpacity
-          style={[
-            styles.nextButton,
-            selectedAnswer === null && styles.disabledButton,
-          ]}
-          onPress={handleNextQuestion}
-          disabled={selectedAnswer === null}
+          style={styles.finishButton}
+          onPress={() => {
+            Alert.alert(
+              'Testi Bitir',
+              'Sınavı şimdi bitirmek istediğinizden emin misiniz?',
+              [
+                { text: 'İptal', style: 'cancel' },
+                { text: 'Evet, Bitir', onPress: handleSubmitExam }
+              ]
+            );
+          }}
         >
-          <Text style={styles.nextButtonText}>
-            {currentQuestionIndex === exam.questions.length - 1 ? 'Submit' : 'Next'}
-          </Text>
+          <Text style={styles.finishButtonText}>Testi Bitir</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -225,7 +313,12 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+  },
+  scrollContent: {
     padding: 20,
+    paddingBottom: 120, // Extra padding for footer
+    flexGrow: 1,
+    minHeight: '100%',
   },
   questionContainer: {
     backgroundColor: '#ffffff',
@@ -246,6 +339,13 @@ const styles = StyleSheet.create({
     color: '#1e293b',
     lineHeight: 28,
     fontWeight: '500',
+  },
+  chooseTwoText: {
+    fontSize: 14,
+    color: '#007aff',
+    fontWeight: '600',
+    marginTop: 8,
+    textAlign: 'center',
   },
   optionsContainer: {
     gap: 12,
@@ -276,18 +376,53 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#e2e8f0',
   },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 12,
+  },
+  previousButton: {
+    backgroundColor: '#f1f5f9',
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  previousButtonText: {
+    color: '#64748b',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   nextButton: {
     backgroundColor: '#6366f1',
     paddingVertical: 16,
+    paddingHorizontal: 24,
     borderRadius: 12,
     alignItems: 'center',
+    flex: 1,
   },
   disabledButton: {
     backgroundColor: '#cbd5e1',
   },
   nextButtonText: {
     color: '#ffffff',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
+  },
+  finishButton: {
+    backgroundColor: '#ef4444',
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#dc2626',
+  },
+  finishButtonText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: '700',
   },
 });
